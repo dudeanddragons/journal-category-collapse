@@ -1,0 +1,94 @@
+/* Journal Category Collapse (v13)
+   JS will:
+   1) Mark category items with .jcc-collapsible
+   2) Add .jcc-label on the clickable text
+   3) Insert <ul class="jcc-group"> immediately after each category and move its pages inside
+*/
+
+/* ---------- Vars ---------- */
+:root {
+  --jcc-indent: 0.75rem;
+  --jcc-gap: 0.25rem;
+  --jcc-transition: 160ms ease;
+
+  /* Caret size (arrow) */
+  --jcc-caret-size: 2.00rem;
+
+  /* Label typography */
+  --jcc-label-size: 0.90rem;        /* <— change this to resize the category label text */
+  --jcc-label-weight: 300;
+  --jcc-label-color: inherit;
+
+  --jcc-label-hover: rgba(127,127,127,.25);
+  --jcc-focus-ring: 0 0 0 2px rgba(100,150,255,.5);
+}
+
+/* Category header container */
+aside.journal-sidebar nav.toc li.category.jcc-collapsible,
+aside.sidebar         nav.toc li.category.jcc-collapsible {
+  position: relative;
+  list-style: none;
+  padding-left: calc(var(--jcc-indent) + var(--jcc-caret-size) + var(--jcc-gap));
+  margin: 0.2rem 0;
+}
+
+/* Clickable label */
+aside.journal-sidebar nav.toc li.category.jcc-collapsible > .jcc-label,
+aside.sidebar         nav.toc li.category.jcc-collapsible > .jcc-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jcc-gap);
+  cursor: pointer;
+  user-select: none;
+  color: var(--jcc-label-color);
+  font-weight: var(--jcc-label-weight);
+  font-size: var(--jcc-label-size);      /* <— label font size controlled here */
+  text-decoration: none;
+  border-radius: 4px;
+  padding: 2px 4px;
+  outline: none;
+}
+
+aside.journal-sidebar nav.toc li.category.jcc-collapsible > .jcc-label:hover,
+aside.sidebar         nav.toc li.category.jcc-collapsible > .jcc-label:hover {
+  background: var(--jcc-label-hover);
+}
+
+aside.journal-sidebar nav.toc li.category.jcc-collapsible > .jcc-label:focus,
+aside.sidebar         nav.toc li.category.jcc-collapsible > .jcc-label:focus {
+  box-shadow: var(--jcc-focus-ring);
+}
+
+/* Caret (arrow) */
+aside.journal-sidebar nav.toc li.category.jcc-collapsible > .jcc-label::before,
+aside.sidebar         nav.toc li.category.jcc-collapsible > .jcc-label::before {
+  content: "▾";
+  position: absolute;
+  left: var(--jcc-indent);
+  top: 50%;                              /* vertically center the caret */
+  transform: translateY(-50%) rotate(0deg);
+  font-size: var(--jcc-caret-size);
+  font-weight: 700;
+  line-height: 1;
+  transform-origin: center;
+  transition: transform var(--jcc-transition);
+  opacity: 0.9;
+}
+
+aside.journal-sidebar nav.toc li.category.jcc-collapsible.jcc-collapsed > .jcc-label::before,
+aside.sidebar         nav.toc li.category.jcc-collapsible.jcc-collapsed > .jcc-label::before {
+  transform: translateY(-50%) rotate(-90deg);
+}
+
+/* Group wrapper inserted by JS */
+aside.journal-sidebar nav.toc ul.jcc-group,
+aside.sidebar         nav.toc ul.jcc-group {
+  margin: 0.15rem 0 0.35rem 0;
+  padding-left: calc(var(--jcc-indent) + 0.4rem);
+}
+
+/* Hide the group when collapsed */
+aside.journal-sidebar nav.toc li.category.jcc-collapsible.jcc-collapsed + ul.jcc-group,
+aside.sidebar         nav.toc li.category.jcc-collapsible.jcc-collapsed + ul.jcc-group {
+  display: none !important;
+}
